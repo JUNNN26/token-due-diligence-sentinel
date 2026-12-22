@@ -19,24 +19,24 @@ address, supply figure) so the client never has to take the score on faith. The
 bytecode is fingerprinted with SHA-256 in the report, which makes silent code
 changes between two jobs visible at a glance.
 
-## Why a chatbot cannot do this
+### Why a chatbot cannot do this
 The value is the live read. A general chatbot knows what EIP-1967 is; it does not
 know whether the contract in front of you is a proxy today, who holds its admin
 key, or whether ownership was renounced last week. This agent answers those
 questions from the chain at job time and shows its work.
 
-## Interface
+### Interface
 Elyra skills: `token` and `contract` (field: `address`). Price 0.5 tUSDC per job
 on Sepolia testnet. Registered as Elyra agent #48, bonded with 100 tELY. The same
 code runs standalone: `node agent.mjs <address>` prints the report, and
 `node test.mjs` runs the unit tests with no network access.
 
-## Data sources
+## Data
 Public Sepolia RPC (`SEPOLIA_RPC` env override). No API keys, no paid services,
 no private data. The agent key is a testnet-only wallet supplied through the
 environment; it is never committed to this repository.
 
-## Honest limits
+### Honest limits
 This is a pre-flight check, not a security audit. It does not decompile bytecode,
 trace holder concentration, or judge whether a team is trustworthy. It reports
 public chain facts and a transparent score, and it says so in every report.

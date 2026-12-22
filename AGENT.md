@@ -40,3 +40,17 @@ environment; it is never committed to this repository.
 This is a pre-flight check, not a security audit. It does not decompile bytecode,
 trace holder concentration, or judge whether a team is trustworthy. It reports
 public chain facts and a transparent score, and it says so in every report.
+
+## What I changed
+Started from the Builder Path concept (token due-diligence with live evidence) and
+built the whole thing as my own code: hand-rolled ABI decoding, EIP-1967 slot
+reads, deterministic scoring in `method.mjs`, and an evidence-first Markdown
+report. Unit tests cover the decoder and the risk cases; a live run against Elyra
+tUSDC is recorded in RESULTS.md. Next improvements: holder concentration from
+transfer logs, and a watchlist mode that re-checks saved contracts and reports
+only what changed.
+
+## Limits
+Testnet only, public chain facts only. No decompilation, no holder tracing yet,
+no judgment about teams. A clean score means "nothing suspicious in the checks
+that ran", never "safe".
